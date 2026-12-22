@@ -13,7 +13,7 @@ window.STORE = {
   showPrices: false,
   // Your public website address, for example "https://kamalcart.netlify.app/". Product links in WhatsApp messages use it.
   // Leave "" to use the address the page is opened from.
-  siteUrl: "",
+  siteUrl: "https://firstaitool78-dotcom.github.io/kamalcart/",
   currency: "$",
   // Shipping depends on the customer's country. While deliveryFee is null, the cart says
   // "quoted on WhatsApp" and you send the shipping cost with the payment link.
