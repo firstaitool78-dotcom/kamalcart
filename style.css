@@ -377,3 +377,9 @@ body.cart-open .fab{display:none}
   .p-text > .pnote{order:5}
   .p-text > .p-cta{order:99}
 }
+
+/* Netlify adds its own badge (201x64, bottom right, above everything): keep our buttons and footer clear of it */
+body:has(> #nl-badge-frame) > .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+body:has(> #nl-badge-frame) .drawer-body{padding-bottom:84px}
+body:has(> #nl-badge-frame) .foot{padding-bottom:80px}
+@media (max-width:700px){body:has(> #nl-badge-frame) .foot{padding-bottom:140px}}
