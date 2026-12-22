@@ -159,6 +159,10 @@ a{color:inherit}
 .how li span{color:var(--ink-soft)}
 .foot{background:var(--ink-dark);color:#e9e9e4;display:flex;align-items:center;gap:1.2rem;padding:1.1rem var(--gut)}
 .foot .flogo{width:84px;height:auto;border-radius:10px;background:#fff;padding:6px}
+.foot .accept{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem}
+.foot .cards{display:flex;gap:.4rem}
+.foot .cards img{display:block;width:42px;height:auto}
+@media (max-width:700px){.foot .accept{justify-content:center}}
 .foot .small{color:#b7b7b1;font-size:.85rem;margin-top:.15rem}
 .foot .powered{margin-left:auto}
 .foot .powered img{display:block;width:150px;height:auto;border-radius:6px;background:#F0F4FA}
