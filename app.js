@@ -415,7 +415,6 @@
   new MutationObserver(queueAvoid).observe(document.body, { childList: true, subtree: true });
 
   /* ---------- init ---------- */
-  $("payInfo").textContent = S.payments;
   $("yr").textContent = new Date().getFullYear();
   $("notice").textContent = "Visa and Mastercard  |  Price and shipping on WhatsApp";
   $("catSel").innerHTML = ["All"].concat(CATS).map(function (c) { return '<option value="' + esc(c) + '">' + (c === "All" ? "All" : esc(c)) + "</option>"; }).join("");
