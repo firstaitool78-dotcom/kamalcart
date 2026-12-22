@@ -1,1 +1,3 @@
-# kamalcart
+# KamalCart
+
+KamalCart online store.

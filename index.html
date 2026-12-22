@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KamalCart — Shop online, pay by card</title>
+<meta name="claude:search" content="KamalCart is a simple online store, similar to a Shopify or Daraz shop, with a category bar, product grid, search, product pop-ups, a cart and a checkout that sends the order by WhatsApp. Customers browse home decor, kitchen helpers, tech accessories, gifts and more and pay by Visa or Mastercard. It uses a yellow and charcoal look taken from a smiling shopping cart logo.">
+<meta name="description" content="KamalCart: home decor, kitchen helpers, tech accessories, gifts and more. Order online from anywhere and pay by Visa or Mastercard.">
+<meta name="keywords" content="online store, home decor, kitchen gadgets, tech accessories, gifts, ships worldwide, order on WhatsApp">
+<meta name="theme-color" content="#2B2B2B">
+<meta name="apple-mobile-web-app-title" content="KamalCart">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="KamalCart home">
+    <img src="assets/logo-wide.webp" alt="KamalCart" width="170" height="44" fetchpriority="high" decoding="async">
+  </a>
+  <div class="deliver" aria-label="Delivery location">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+    <span><small>Ships to</small><b>Worldwide</b></span>
+  </div>
+  <form class="search" role="search" id="searchForm">
+    <label class="sr" for="catSel">Category</label>
+    <select id="catSel"></select>
+    <label class="sr" for="q">Search KamalCart</label>
+    <input id="q" type="search" placeholder="Search KamalCart" autocomplete="off">
+    <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </form>
+  <button class="cart-btn" id="openCart" aria-label="Open cart">
+    <span class="cico"><svg viewBox="0 0 48 40" width="34" height="29" aria-hidden="true"><path d="M3 4h7l4 21h24l5-15H13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="34" r="3.2" fill="currentColor"/><circle cx="34" cy="34" r="3.2" fill="currentColor"/></svg><span class="count" id="cartCount">0</span></span>
+    <span class="lbl">Cart</span>
+  </button>
+</header>
+<nav class="cats" aria-label="Categories">
+  <div class="cats-in" id="chips"></div>
+  <span class="notice" id="notice"></span>
+</nav>
+
+<main id="top">
+  <section class="slider" aria-roledescription="carousel" aria-label="Featured offers">
+    <div class="slides" id="slides" tabindex="0"></div>
+    <button class="snav prev" data-slide="-1" aria-label="Previous banner">&#8249;</button>
+    <button class="snav next" data-slide="1" aria-label="Next banner">&#8250;</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="boxes" id="boxes" aria-label="Picks"></section>
+
+  <section class="shop" id="shop">
+    <div class="shop-head">
+      <h2 id="shopTitle">All products</h2>
+      <span id="shopCount"></span>
+    </div>
+    <p class="empty" id="empty" hidden>No products match that search. Try another word or pick All.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="how">
+    <ol>
+      <li><strong>Add to cart</strong><span>Pick products and quantity</span></li>
+      <li><strong>Send on WhatsApp</strong><span>Enter your address, press send</span></li>
+      <li><strong>Pay by card</strong><span>Use the secure payment link we send you</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <img class="flogo" src="assets/logo-280.webp" alt="KamalCart" width="148" height="136" loading="lazy" decoding="async">
+  <div>
+    <p><strong>Payment:</strong> <span id="payInfo"></span></p>
+    <p class="small">&copy; <span id="yr"></span> KamalCart</p>
+  </div>
+</footer>
+
+<dialog id="productDlg" class="dlg" aria-labelledby="pTitle">
+  <button class="x" data-close aria-label="Close">&times;</button>
+  <div class="p-body" id="pBody"></div>
+</dialog>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your cart</h2>
+    <button class="x" id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<a class="fab" id="chatFab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path fill="currentColor" transform="translate(6.3 6.3) scale(.5)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Chat</span></a>
+
+<script src="products.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
